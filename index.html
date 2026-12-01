@@ -1738,7 +1738,7 @@ window.ALAGOAS.CONFIG = {
         <div class="cat-row" aria-label="Categorias">
           ${C.ORDEM_CATEGORIAS.map((k) => `<span class="chip" style="${catStyle(k)}"><span aria-hidden="true">${C.CATEGORIAS[k].icone}</span>${C.CATEGORIAS[k].curto}</span>`).join("")}
         </div>
-        <p class="muted small" id="versao">Versão 9 · adversário confere e tabuleiro ampliável</p>
+        <p class="muted small" id="versao">Versão 10 · jogo para 4 jogadores</p>
         <div class="home-actions">
           <button class="btn btn-primary btn-xl" data-act="jogar" data-focus>🎲 Jogar no mesmo aparelho</button>
           <button class="btn btn-sun btn-xl" data-act="online">🌐 Jogar online com amigos</button>
@@ -2397,8 +2397,7 @@ window.ALAGOAS.CONFIG = {
     const code = N.newCode();
     if (!(await connectRoom("host", code))) return;
     refreshRoster(NETC.peers().filter((p) => !p.isMe));
-    UI.screen = "lobby";
-    renderLobby();
+    if (UI.screen !== "game") { UI.screen = "lobby"; renderLobby(); }
   }
 
   async function entrarSala() {
@@ -2407,8 +2406,7 @@ window.ALAGOAS.CONFIG = {
     if (code.length < 4) { O.err = "Digite o código da sala."; renderOnlineMenu(); return; }
     O.busy = true; O.err = ""; renderOnlineMenu();
     if (!(await connectRoom("client", code))) return;
-    UI.screen = "lobby";
-    renderLobby();
+    if (UI.screen !== "game") { UI.screen = "lobby"; renderLobby(); }
     ONL.timer = setTimeout(semSala, 25000);
     ONL.tick = setInterval(() => { if (UI.screen === "lobby" && ONL && ONL.papel === "client" && !ONL.roster.length) renderLobby(); }, 2000);
   }
